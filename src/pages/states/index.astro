@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { states } from '../../data/states';
+---
+
+<BaseLayout
+  title="Gas Rationing by State: Guides for the 20 Largest States | FuelRationing.guide"
+  description="State-by-state fuel rationing guides. Find your state's odd-even rules, average commute costs, alternative transportation options, and preparation checklists."
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Gas Rationing Guides by State</h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+          Fuel rationing affects each state differently based on commute distances, public transit availability,
+          and infrastructure. Find your state below for specific guidance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {states.map((state) => (
+          <a
+            href={`/states/${state.slug}/`}
+            class="block bg-white rounded-xl p-5 border border-slate-200 hover:border-fuel-300 hover:shadow-md transition-all no-underline group"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="font-semibold text-slate-900 group-hover:text-fuel-600 transition-colors">
+                {state.name}
+              </h2>
+              <span class="text-xs font-mono text-slate-400 bg-slate-100 px-2 py-0.5 rounded">{state.abbreviation}</span>
+            </div>
+            <div class="space-y-1 text-sm text-slate-500">
+              <p>Pop: {state.population}</p>
+              <p>Avg commute: {state.avgCommuteMiles} mi RT</p>
+              <p>Transit: {state.hasPublicTransit ? 'Available' : 'Limited'}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

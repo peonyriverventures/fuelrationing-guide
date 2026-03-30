@@ -1,0 +1,74 @@
+---
+interface Props {
+  variant: 'fuel-card' | 'insurance' | 'ebike' | 'ad-placeholder';
+  class?: string;
+}
+
+const { variant, class: className = '' } = Astro.props;
+
+const ctas = {
+  'fuel-card': {
+    bg: 'bg-green-50 border-green-200',
+    icon: '💳',
+    title: 'Save on Every Gallon with Upside',
+    text: 'Get up to 25¢/gallon cashback on gas purchases. Every cent counts when prices spike.',
+    link: '#',
+    linkText: 'Get the Upside App (Free)',
+    rel: 'nofollow sponsored',
+  },
+  'insurance': {
+    bg: 'bg-blue-50 border-blue-500/20',
+    icon: '🛡️',
+    title: 'Driving Less? Lower Your Insurance Rate',
+    text: 'If fuel rationing reduces your mileage, you may qualify for significantly lower auto insurance premiums.',
+    link: '#',
+    linkText: 'Compare Lower Rates Now',
+    rel: 'nofollow sponsored',
+  },
+  'ebike': {
+    bg: 'bg-fuel-50 border-fuel-200',
+    icon: '🚲',
+    title: 'Go Electric — Skip the Gas Line',
+    text: 'E-bikes from Rad Power Bikes start at $999. Zero gas, zero rationing worries for trips under 20 miles.',
+    link: '#',
+    linkText: 'Shop E-Bikes from $999',
+    rel: 'nofollow sponsored',
+  },
+  'ad-placeholder': {
+    bg: 'bg-slate-100 border-slate-200',
+    icon: '',
+    title: '',
+    text: '',
+    link: '',
+    linkText: '',
+    rel: '',
+  },
+};
+
+const cta = ctas[variant];
+---
+
+{variant === 'ad-placeholder' ? (
+  <div class={`border border-dashed border-slate-300 bg-slate-50 rounded-lg p-6 text-center text-slate-400 text-sm ${className}`} data-ad-slot="display">
+    <p>Advertisement</p>
+  </div>
+) : (
+  <aside class={`border rounded-xl p-5 sm:p-6 ${cta.bg} ${className}`} aria-label="Sponsored recommendation">
+    <div class="flex items-start gap-3">
+      <span class="text-2xl flex-shrink-0" aria-hidden="true">{cta.icon}</span>
+      <div>
+        <p class="font-semibold text-slate-900 mb-1">{cta.title}</p>
+        <p class="text-sm text-slate-600 mb-3">{cta.text}</p>
+        <a
+          href={cta.link}
+          rel={cta.rel}
+          target="_blank"
+          class="inline-flex items-center gap-1 text-sm font-semibold text-fuel-700 hover:text-fuel-800 no-underline"
+        >
+          {cta.linkText}
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+)}

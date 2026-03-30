@@ -1,0 +1,182 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import CtaBox from '../../components/CtaBox.astro';
+import { states } from '../../data/states';
+import type { StateData } from '../../data/states';
+
+export function getStaticPaths() {
+  return states.map((state) => ({
+    params: { slug: state.slug },
+    props: { state },
+  }));
+}
+
+interface Props {
+  state: StateData;
+}
+
+const { state } = Astro.props;
+
+const weeklyMiles = state.avgCommuteMiles * 5;
+const weeklyGallons = weeklyMiles / state.avgMpg;
+const costAt7 = (weeklyGallons * 7).toFixed(2);
+const costAt8 = (weeklyGallons * 8).toFixed(2);
+const costAt9 = (weeklyGallons * 9).toFixed(2);
+const monthlyAt8 = (weeklyGallons * 8 * 4.33).toFixed(0);
+const fuelRunway14gal = (14 / (weeklyGallons / 7)).toFixed(1);
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `Gas Rationing in ${state.name}: What ${state.abbreviation} Drivers Need to Know`,
+  description: `Fuel rationing guide for ${state.name} drivers. Odd-even schedule rules, average commute data, fuel cost projections, and alternative transportation options for ${state.abbreviation}.`,
+  datePublished: '2025-06-01',
+  dateModified: '2026-03-01',
+  author: { '@type': 'Organization', name: 'FuelRationing.guide' },
+}];
+---
+
+<ContentLayout
+  title={`Gas Rationing in ${state.name} (${state.abbreviation}): Odd-Even Rules, Costs & Preparation Guide`}
+  description={`Complete fuel rationing guide for ${state.name}. Calculate your fuel runway, understand odd-even rules for ${state.abbreviation} drivers, and find alternatives. Average commute: ${state.avgCommuteMiles} mi.`}
+  breadcrumbs={[
+    { label: 'States', href: '/states/' },
+    { label: state.name, href: `/states/${state.slug}/` },
+  ]}
+  publishDate="2026-03-01"
+  schema={schema}
+>
+  <h1>Gas Rationing in {state.name}: What {state.abbreviation} Drivers Need to Know</h1>
+
+  <p>
+    {state.name} is home to approximately {state.population} residents, many of whom depend on personal vehicles for daily transportation. With an average round-trip commute of {state.avgCommuteMiles} miles and an average vehicle fuel economy of {state.avgMpg} MPG, {state.abbreviation} drivers face significant challenges under fuel rationing scenarios. This guide covers what {state.name} drivers specifically need to know about rationing rules, projected costs, and available alternatives.
+  </p>
+
+  <h2>{state.name} at a Glance</h2>
+
+  <table>
+    <thead>
+      <tr><th>Metric</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Population</td><td>{state.population}</td></tr>
+      <tr><td>Average Round-Trip Commute</td><td>{state.avgCommuteMiles} miles</td></tr>
+      <tr><td>Average Vehicle MPG</td><td>{state.avgMpg} MPG</td></tr>
+      <tr><td>Public Transit Availability</td><td>{state.hasPublicTransit ? 'Major metro areas' : 'Limited'}</td></tr>
+      <tr><td>Bike-Friendliness</td><td>{state.bikeScore}</td></tr>
+      <tr><td>HOV/Carpool Lanes</td><td>{state.carpoolLanes ? 'Yes' : 'No'}</td></tr>
+      <tr><td>Major Cities</td><td>{state.majorCities.join(', ')}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Rationing History in {state.name}</h2>
+
+  <p>{state.rationingHistory}</p>
+
+  <h2>Fuel Cost Projections for {state.abbreviation} Drivers</h2>
+
+  <p>
+    Based on the average {state.name} commute of {state.avgCommuteMiles} miles round-trip, 5 days per week, at the state average of {state.avgMpg} MPG, here is what {state.abbreviation} drivers can expect at crisis-level gas prices:
+  </p>
+
+  <table>
+    <thead>
+      <tr><th>Scenario</th><th>Weekly Fuel (gal)</th><th>Weekly Cost</th><th>Monthly Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>At $7/gallon</td><td>{weeklyGallons.toFixed(1)}</td><td>${costAt7}</td><td>${(weeklyGallons * 7 * 4.33).toFixed(0)}</td></tr>
+      <tr><td>At $8/gallon</td><td>{weeklyGallons.toFixed(1)}</td><td>${costAt8}</td><td>${monthlyAt8}</td></tr>
+      <tr><td>At $9/gallon</td><td>{weeklyGallons.toFixed(1)}</td><td>${costAt9}</td><td>${(weeklyGallons * 9 * 4.33).toFixed(0)}</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    With a standard 14-gallon tank at 75% capacity, the average {state.abbreviation} driver has a fuel runway of approximately <strong>{fuelRunway14gal} days</strong> before needing to refuel. Under <a href="/guides/how-odd-even-rationing-works/">odd-even rationing</a>, you would have approximately 15 eligible purchase days per month.
+  </p>
+
+  <p>
+    Use our <a href="/#pre-rationing">Fuel Runway Calculator</a> to calculate your personal fuel runway based on your specific vehicle and driving habits.
+  </p>
+
+  <CtaBox variant="fuel-card" class="my-8" />
+
+  <h2>Odd-Even Rationing Rules for {state.name}</h2>
+
+  <p>
+    Under odd-even rationing, {state.abbreviation} drivers would be assigned to purchase groups based on the last digit of their license plate:
+  </p>
+
+  <ul>
+    <li><strong>Odd group</strong> (plates ending in 1, 3, 5, 7, 9): Purchase on odd-numbered calendar days</li>
+    <li><strong>Even group</strong> (plates ending in 0, 2, 4, 6, 8): Purchase on even-numbered calendar days</li>
+    <li><strong>Vanity plates</strong> (ending in letters): Typically assigned to the odd group</li>
+  </ul>
+
+  <p>
+    Generate your personalized purchase calendar using our <a href="/#rationing-active">Rationing Schedule Planner</a>. Enter your license plate number to see exactly which days you can buy fuel.
+  </p>
+
+  <h2>Alternative Transportation in {state.name}</h2>
+
+  {state.hasPublicTransit ? (
+    <p>
+      {state.name} has public transit systems in its major metropolitan areas, providing an important alternative during fuel rationing. Residents of {state.majorCities[0]} and surrounding areas should familiarize themselves with local transit routes and schedules. During past fuel crises, transit ridership has surged by 20-40% in areas with available service.
+    </p>
+  ) : (
+    <p>
+      {state.name} has limited public transit infrastructure, making the state particularly vulnerable to fuel rationing. Most {state.abbreviation} residents are heavily car-dependent, which means alternative strategies like carpooling, remote work, and cycling become even more critical.
+    </p>
+  )}
+
+  <h3>Carpooling in {state.name}</h3>
+  <p>
+    {state.carpoolLanes
+      ? `${state.name} has HOV/carpool lanes on major highways, providing a time-saving incentive for carpooling in addition to fuel savings. During rationing, carpool lane access becomes even more valuable as traffic patterns shift.`
+      : `While ${state.name} does not have extensive HOV/carpool lane infrastructure, carpooling remains the most effective fuel-saving strategy. A 4-person carpool reduces each person's fuel consumption by 75%.`}
+    See our <a href="/guides/carpooling-guide/">carpooling guide</a> for detailed advice on organizing effective carpools.
+  </p>
+
+  <h3>Cycling and E-Bikes</h3>
+  <p>
+    {state.name}'s bike-friendliness is rated as <strong>{state.bikeScore}</strong>.
+    {state.bikeScore === 'High'
+      ? ` The state has invested in cycling infrastructure, making bikes and e-bikes a viable alternative for trips under 10 miles. E-bikes cost approximately $0.02 per mile to operate, compared to $0.28+ per mile for a gas vehicle at $8/gallon.`
+      : state.bikeScore === 'Moderate'
+      ? ` Some areas have adequate cycling infrastructure, though conditions vary by city. E-bikes can extend practical cycling range to 10-20 miles and are worth considering for regular short trips.`
+      : ` Cycling infrastructure is limited in most areas, and climate conditions may restrict cycling for parts of the year. However, e-bikes remain viable for short trips in urban and suburban areas during favorable weather.`}
+  </p>
+
+  <CtaBox variant="ebike" class="my-8" />
+
+  <h3>Remote Work</h3>
+  <p>
+    For {state.abbreviation} workers whose jobs can be performed remotely, working from home even 2-3 days per week eliminates 40-60% of commute fuel consumption. This is particularly impactful in {state.name}, where the average commute of {state.avgCommuteMiles} miles round-trip consumes {(state.avgCommuteMiles / state.avgMpg).toFixed(1)} gallons per day.
+  </p>
+
+  <h2>Preparation Checklist for {state.abbreviation} Drivers</h2>
+
+  <ol>
+    <li>Keep your tank above half full at all times</li>
+    <li>Maintain optimal tire pressure and vehicle efficiency</li>
+    <li>Identify 2-3 potential carpool partners for your commute</li>
+    <li>{state.hasPublicTransit ? 'Download your local transit app and learn key routes' : 'Research any available transit options in your area'}</li>
+    <li>Discuss remote work options with your employer</li>
+    <li>Create a prioritized list of essential vs. deferrable trips</li>
+    <li>Build a financial buffer for higher fuel costs (budget ${monthlyAt8}/month at $8/gal)</li>
+    <li>Consider an e-bike for trips under 10 miles</li>
+  </ol>
+
+  <CtaBox variant="insurance" class="my-8" />
+
+  <h2>Use Our Free Planning Tools</h2>
+
+  <p>
+    Our <a href="/">Fuel Rationing Survival Planner</a> includes three tools designed to help {state.name} drivers prepare:
+  </p>
+
+  <ul>
+    <li><a href="/#pre-rationing">Fuel Runway Calculator</a> — see how long your current fuel will last</li>
+    <li><a href="/#rationing-active">Rationing Schedule Planner</a> — generate your personalized purchase calendar</li>
+    <li><a href="/#savings-calculator">Savings Calculator</a> — model savings from carpooling, biking, and remote work</li>
+  </ul>
+</ContentLayout>

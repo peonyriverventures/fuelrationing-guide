@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBox from '../components/CtaBox.astro';
+import { faqData } from '../data/faq';
+
+const categories = [...new Set(faqData.map((f) => f.category))];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqData.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Gas Rationing FAQ: Answers to Common Fuel Rationing Questions | FuelRationing.guide"
+  description="Comprehensive FAQ about fuel rationing in America. Answers about odd-even rules, preparation, costs, alternatives, state rules, and how our calculators work."
+  schema={[faqSchema]}
+>
+  <section class="py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+          Fuel Rationing FAQ
+        </h1>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+          Answers to the most common questions about gas rationing, odd-even rules,
+          preparation strategies, and our planning tools.
+        </p>
+      </div>
+
+      <!-- Category nav -->
+      <nav class="flex flex-wrap gap-2 mb-8 justify-center" aria-label="FAQ categories">
+        {categories.map((cat) => (
+          <a
+            href={`#${cat.toLowerCase().replace(/\s+/g, '-')}`}
+            class="px-4 py-1.5 text-sm font-medium rounded-full border border-slate-200 text-slate-600 hover:border-fuel-300 hover:text-fuel-700 no-underline transition-colors"
+          >
+            {cat}
+          </a>
+        ))}
+      </nav>
+
+      {categories.map((category, catIdx) => (
+        <div id={category.toLowerCase().replace(/\s+/g, '-')} class="mb-10">
+          <h2 class="text-2xl font-bold text-slate-800 mb-4 pb-2 border-b border-slate-200">{category}</h2>
+          <div class="space-y-4">
+            {faqData
+              .filter((f) => f.category === category)
+              .map((faq) => (
+                <details class="group bg-white rounded-xl border border-slate-200 overflow-hidden">
+                  <summary class="flex items-center justify-between cursor-pointer px-5 py-4 text-left font-medium text-slate-800 hover:bg-slate-50 transition-colors">
+                    <span class="pr-4">{faq.question}</span>
+                    <svg class="w-5 h-5 flex-shrink-0 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </summary>
+                  <div class="px-5 pb-4 text-slate-600 leading-relaxed">
+                    <p>{faq.answer}</p>
+                  </div>
+                </details>
+              ))}
+          </div>
+
+          {catIdx === 1 && <CtaBox variant="fuel-card" class="mt-6" />}
+          {catIdx === 3 && <CtaBox variant="ebike" class="mt-6" />}
+        </div>
+      ))}
+
+      <CtaBox variant="insurance" class="mt-8" />
+
+      <div class="mt-12 text-center">
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Ready to Plan?</h2>
+        <p class="text-slate-600 mb-6">
+          Use our free tools to calculate your fuel runway, generate your rationing schedule,
+          and find savings alternatives.
+        </p>
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-fuel-600 hover:bg-fuel-700 text-white font-semibold rounded-lg transition-colors no-underline"
+        >
+          Open the Planner
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

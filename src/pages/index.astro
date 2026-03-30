@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PreRationingCalc from '../components/calculators/PreRationingCalc';
+import RationingActiveCalc from '../components/calculators/RationingActiveCalc';
+import SavingsCalc from '../components/calculators/SavingsCalc';
+import CtaBox from '../components/CtaBox.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Fuel Rationing Survival Planner',
+    url: 'https://fuelrationing.guide',
+    applicationCategory: 'UtilityApplication',
+    operatingSystem: 'Web',
+    description: 'Free gas rationing calculator and survival planner. Calculate your fuel runway, generate odd-even rationing schedules, and find savings through carpooling, biking, and remote work.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Plan for Gas Rationing',
+    description: 'Use the Fuel Rationing Survival Planner to calculate your fuel needs, generate a rationing schedule, and find cost-saving alternatives.',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Calculate Your Fuel Runway', text: 'Enter your weekly driving miles, vehicle MPG, and tank size to see how many days your current fuel will last and what your weekly budget would be at crisis prices.' },
+      { '@type': 'HowToStep', position: 2, name: 'Generate Your Rationing Schedule', text: 'Enter your license plate number and state to get a personalized calendar of eligible fuel purchase days under odd-even rationing rules.' },
+      { '@type': 'HowToStep', position: 3, name: 'Find Savings Alternatives', text: 'Use the savings calculator to see how much you could save through carpooling, biking, e-bikes, and remote work arrangements.' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Gas Rationing Calculator & Fuel Rationing Survival Planner | FuelRationing.guide"
+  description="Free fuel rationing calculator. Plan your fuel runway, generate odd-even rationing schedules by license plate, and calculate savings from carpooling, biking, and remote work. Prepare now."
+  schema={schema}
+>
+  <section class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-fuel-500/20 border border-fuel-500/30 rounded-full px-4 py-1.5 mb-6">
+        <span class="w-2 h-2 rounded-full bg-fuel-400 animate-pulse"></span>
+        <span class="text-fuel-300 text-sm font-medium">Free Planning Tool</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+        Fuel Rationing<br />
+        <span class="text-fuel-400">Survival Planner</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto mb-8">
+        Calculate your fuel runway, generate personalized odd-even rationing schedules,
+        and discover how to stretch every gallon when gas hits $7-$9 per gallon.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#pre-rationing" class="px-6 py-3 bg-fuel-500 hover:bg-fuel-600 text-white font-semibold rounded-lg transition-colors no-underline">
+          Calculate Fuel Runway
+        </a>
+        <a href="#rationing-active" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-colors no-underline border border-white/20">
+          Generate Rationing Schedule
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div>
+          <p class="text-3xl font-bold text-fuel-600">$7-9</p>
+          <p class="text-sm text-slate-500 mt-1">Projected crisis gas price per gallon</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-slate-800">50%</p>
+          <p class="text-sm text-slate-500 mt-1">Fewer purchase days under odd-even rules</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-green-600">75%</p>
+          <p class="text-sm text-slate-500 mt-1">Fuel savings possible with 4-person carpool</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-blue-600">$0.02</p>
+          <p class="text-sm text-slate-500 mt-1">E-bike cost per mile vs $0.28+ for gas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pre-rationing" class="py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Pre-Rationing: Fuel Runway Calculator</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">
+          How long can you drive before you need to refuel? Enter your driving habits and vehicle specs
+          to calculate your fuel runway and weekly budget at crisis-level gas prices.
+        </p>
+      </div>
+      <PreRationingCalc client:visible />
+      <div class="mt-6"><CtaBox variant="fuel-card" /></div>
+    </div>
+  </section>
+
+  <section id="rationing-active" class="py-12 sm:py-16 bg-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Rationing Active: Schedule Planner</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">
+          Enter your license plate and state to generate a personalized calendar of eligible fuel purchase days.
+          Prioritize your trips and see if your driving is sustainable under rationing.
+        </p>
+      </div>
+      <RationingActiveCalc client:visible />
+      <div class="mt-6"><CtaBox variant="insurance" /></div>
+    </div>
+  </section>
+
+  <section id="savings-calculator" class="py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Alternative Savings Calculator</h2>
+        <p class="text-slate-600 max-w-2xl mx-auto">
+          See exactly how much you could save by carpooling, biking, or working remotely.
+          Compare costs across different gas price scenarios.
+        </p>
+      </div>
+      <SavingsCalc client:visible />
+      <div class="mt-6"><CtaBox variant="ebike" /></div>
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-16 bg-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Fuel Rationing Guides</h2>
+        <p class="text-slate-600">Everything you need to know about gas rationing in America</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          { href: '/guides/what-is-fuel-rationing/', title: 'What Is Fuel Rationing?', desc: 'Understand the different types of fuel rationing systems and when they get implemented.' },
+          { href: '/guides/history-of-gas-rationing/', title: 'History of Gas Rationing in America', desc: 'From WWII coupon books to the 1973 oil crisis — lessons from past rationing events.' },
+          { href: '/guides/how-odd-even-rationing-works/', title: 'How Odd-Even Rationing Works', desc: 'Complete guide to license plate-based rationing rules, exceptions, and enforcement.' },
+          { href: '/guides/how-to-prepare-for-gas-rationing/', title: 'How to Prepare for Gas Rationing', desc: 'Actionable steps to take now to minimize disruption if rationing is implemented.' },
+          { href: '/guides/best-fuel-efficient-cars/', title: 'Best Fuel-Efficient Cars Under $30K', desc: 'Top vehicles that maximize every gallon when fuel is scarce and expensive.' },
+          { href: '/guides/carpooling-guide/', title: 'Carpooling Guide During Fuel Rationing', desc: 'How to organize effective carpools and maximize fuel savings in your community.' },
+        ].map((guide) => (
+          <a href={guide.href} class="block bg-white rounded-xl p-6 border border-slate-200 hover:border-fuel-300 hover:shadow-md transition-all no-underline group">
+            <h3 class="font-semibold text-slate-900 group-hover:text-fuel-600 transition-colors mb-2">{guide.title}</h3>
+            <p class="text-sm text-slate-500">{guide.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <CtaBox variant="ad-placeholder" />
+    </div>
+  </section>
+</BaseLayout>

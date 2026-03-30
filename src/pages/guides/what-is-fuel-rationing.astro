@@ -1,0 +1,110 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import CtaBox from '../../components/CtaBox.astro';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'What Is Fuel Rationing? A Complete Guide',
+  description: 'Understand fuel rationing systems, how they work, when governments implement them, and what it means for everyday drivers.',
+  datePublished: '2025-01-15',
+  dateModified: '2026-03-01',
+  author: { '@type': 'Organization', name: 'FuelRationing.guide' },
+}];
+---
+
+<ContentLayout
+  title="What Is Fuel Rationing? Types, Rules & What Drivers Need to Know"
+  description="Complete guide to fuel rationing: what it is, how it works, the different types of rationing systems, and what it means for American drivers. Updated for 2026."
+  breadcrumbs={[{ label: 'Guides', href: '/guides/what-is-fuel-rationing/' }, { label: 'What Is Fuel Rationing?', href: '/guides/what-is-fuel-rationing/' }]}
+  publishDate="2026-03-01"
+  schema={schema}
+>
+  <h1>What Is Fuel Rationing? A Complete Guide for American Drivers</h1>
+
+  <p>Fuel rationing is a government-imposed system that restricts the amount of gasoline, diesel, or other fuels that individuals, households, or businesses can purchase during a period of supply shortage. The purpose of rationing is to ensure that limited fuel supplies are distributed as fairly as possible across the population, prevent hoarding and panic buying, and maintain enough supply for essential services like emergency response, healthcare, and food distribution.</p>
+
+  <p>While fuel rationing may seem like a relic of the past, the United States has implemented it multiple times throughout its history, and the mechanisms for doing so remain in place today. Understanding how rationing works is the first step toward being prepared if it ever happens again.</p>
+
+  <h2>Why Would Fuel Rationing Be Implemented?</h2>
+
+  <p>Fuel rationing is typically a measure of last resort, implemented when normal market mechanisms cannot adequately address a supply-demand imbalance. Several scenarios could trigger rationing:</p>
+
+  <ul>
+    <li><strong>Geopolitical conflicts</strong> that disrupt oil production or shipping routes, such as the 1973 Arab oil embargo or conflicts in major oil-producing regions</li>
+    <li><strong>Infrastructure failures</strong> like the 2021 Colonial Pipeline cyberattack, which disrupted fuel supply to the entire southeastern United States</li>
+    <li><strong>Natural disasters</strong> that damage refineries, pipelines, or port facilities, such as hurricanes in the Gulf Coast region</li>
+    <li><strong>Economic sanctions</strong> or trade disputes that restrict oil imports</li>
+    <li><strong>Wartime mobilization</strong> requiring fuel prioritization for military operations, as occurred during World War II</li>
+  </ul>
+
+  <p>The decision to implement rationing is typically made when prices alone cannot manage demand, when shortages threaten public safety, or when equitable distribution becomes a political and social necessity.</p>
+
+  <h2>Types of Fuel Rationing Systems</h2>
+
+  <p>There are several approaches to fuel rationing, each with distinct advantages and drawbacks. The choice of system depends on the severity of the shortage, the expected duration, and the administrative capacity of the government implementing it.</p>
+
+  <h3>Odd-Even Rationing</h3>
+
+  <p>The most commonly discussed system in the American context, <a href="/guides/how-odd-even-rationing-works/">odd-even rationing</a> restricts fuel purchases based on the last digit of a vehicle's license plate number. Vehicles with plates ending in odd numbers (1, 3, 5, 7, 9) can purchase fuel on odd-numbered calendar days, while those ending in even numbers (0, 2, 4, 6, 8) can buy on even-numbered days. This system was widely used during the 1973 oil crisis and the 1979 energy crisis.</p>
+
+  <p>The primary advantage of odd-even rationing is its simplicity. It requires no new infrastructure, no coupon printing, and is easily enforceable by gas station attendants. The main disadvantage is that it does not limit the <em>amount</em> purchased on eligible days, meaning those with larger tanks or more resources can still acquire disproportionate amounts.</p>
+
+  <h3>Coupon-Based Rationing</h3>
+
+  <p>During World War II, the United States implemented a comprehensive coupon-based rationing system. Each registered vehicle owner received a classification (A, B, C, or T) based on their need for fuel, and corresponding ration books with coupons that could be exchanged for specific amounts of gasoline.</p>
+
+  <table>
+    <thead>
+      <tr><th>Classification</th><th>Weekly Allowance</th><th>Who Qualified</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>A (basic)</td><td>3-4 gallons</td><td>Most civilian drivers</td></tr>
+      <tr><td>B (supplemental)</td><td>8 gallons</td><td>Workers in war industries with no transit access</td></tr>
+      <tr><td>C (supplemental)</td><td>12 gallons</td><td>Doctors, ministers, mail carriers, railroad workers</td></tr>
+      <tr><td>T (unlimited)</td><td>Unlimited</td><td>Truckers and other commercial transport</td></tr>
+    </tbody>
+  </table>
+
+  <p>Coupon-based systems are more equitable but significantly more complex to administer. They require printing, distribution, and anti-counterfeiting measures. A modern implementation would likely use digital systems rather than physical coupons.</p>
+
+  <h3>Purchase Volume Limits</h3>
+
+  <p>Some rationing implementations simply limit the number of gallons any single customer can purchase per visit. For example, a station might limit purchases to 10 gallons per vehicle. This approach is the simplest to implement but the least effective at managing overall demand, as customers can simply visit multiple stations or return frequently.</p>
+
+  <h3>Price-Based Rationing</h3>
+
+  <p>In some economic frameworks, allowing prices to rise freely is itself a form of rationing — the market "rations" fuel to those willing and able to pay the highest prices. However, this approach is widely considered inequitable, as it disproportionately affects lower-income households who may need fuel for essential purposes like getting to work or medical appointments.</p>
+
+  <h2>Who Has the Authority to Implement Rationing?</h2>
+
+  <p>In the United States, fuel rationing can be implemented at multiple levels of government:</p>
+
+  <ul>
+    <li><strong>Federal level:</strong> The President can invoke rationing authority under the Energy Policy and Conservation Act (EPCA) of 1975, which established the Strategic Petroleum Reserve and provided emergency powers for fuel allocation.</li>
+    <li><strong>State level:</strong> Governors can implement rationing through emergency declarations. This was the primary mechanism used during the 1973 and 1979 crises, when individual states adopted varying approaches.</li>
+    <li><strong>Local level:</strong> Mayors and county executives may impose additional restrictions within their jurisdictions, particularly regarding operating hours for gas stations or priority access for emergency vehicles.</li>
+  </ul>
+
+  <h2>What Rationing Means for Everyday Drivers</h2>
+
+  <p>If fuel rationing were implemented today, the practical impact on daily life would be significant. Under an odd-even system, you would only be able to purchase fuel on approximately half the days of the month. Combined with potential purchase volume limits and higher prices, this means:</p>
+
+  <ul>
+    <li>You would need to plan fuel purchases carefully around your eligible days</li>
+    <li>Keeping your tank above half-full at all times becomes critical</li>
+    <li>Non-essential driving would need to be significantly curtailed</li>
+    <li>Carpooling, public transit, and alternative transportation become much more important</li>
+    <li>Weekly fuel costs could double or triple even with reduced driving</li>
+  </ul>
+
+  <p>Use our <a href="/#pre-rationing">Pre-Rationing Calculator</a> to see exactly how rationing would affect your specific situation, and the <a href="/#rationing-active">Rationing Schedule Planner</a> to generate a personalized calendar of eligible purchase days.</p>
+
+  <CtaBox variant="fuel-card" class="my-8" />
+
+  <h2>How to Prepare Now</h2>
+
+  <p>Even if rationing seems unlikely in the near term, basic preparation costs nothing and provides peace of mind. Key steps include maintaining your vehicle for optimal fuel efficiency, identifying carpooling partners, researching public transit routes, and understanding your state's likely rationing approach. Our <a href="/guides/how-to-prepare-for-gas-rationing/">preparation guide</a> covers these steps in detail.</p>
+
+  <p>For a deeper understanding of how rationing has worked in practice, read our <a href="/guides/history-of-gas-rationing/">history of gas rationing in America</a>, covering both the World War II era and the 1970s energy crises.</p>
+</ContentLayout>

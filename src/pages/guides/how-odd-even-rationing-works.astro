@@ -1,0 +1,125 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import CtaBox from '../../components/CtaBox.astro';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'How Odd-Even Gas Rationing Works: Rules, Schedule & Exceptions',
+  description: 'Complete guide to odd-even fuel rationing based on license plate numbers. Learn the rules, exceptions, and how to plan your fuel purchases.',
+  datePublished: '2025-01-15',
+  dateModified: '2026-03-01',
+  author: { '@type': 'Organization', name: 'FuelRationing.guide' },
+}];
+---
+
+<ContentLayout
+  title="How Odd-Even Gas Rationing Works: Rules, Exceptions & Your Schedule"
+  description="Complete guide to odd-even fuel rationing. Learn how license plate numbers determine your purchase days, what exceptions apply, and how to plan your fuel schedule."
+  breadcrumbs={[{ label: 'Guides', href: '/guides/what-is-fuel-rationing/' }, { label: 'How Odd-Even Rationing Works', href: '/guides/how-odd-even-rationing-works/' }]}
+  publishDate="2026-03-01"
+  schema={schema}
+>
+  <h1>How Odd-Even Gas Rationing Works</h1>
+
+  <p>Odd-even rationing is the most commonly used fuel rationing system in the United States. It restricts gasoline purchases based on the last digit of your vehicle's license plate number, alternating eligible purchase days between odd-numbered and even-numbered plates. This guide explains exactly how the system works, what exceptions typically apply, and how to plan your fuel purchases under rationing conditions.</p>
+
+  <h2>The Basic Rules</h2>
+
+  <p>The core mechanic of odd-even rationing is straightforward:</p>
+
+  <table>
+    <thead>
+      <tr><th>Last Digit of Plate</th><th>Group</th><th>Eligible Purchase Days</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1, 3, 5, 7, 9</td><td><strong>Odd</strong></td><td>Odd-numbered calendar days (1st, 3rd, 5th, etc.)</td></tr>
+      <tr><td>0, 2, 4, 6, 8</td><td><strong>Even</strong></td><td>Even-numbered calendar days (2nd, 4th, 6th, etc.)</td></tr>
+      <tr><td>Letters only (vanity plates)</td><td><strong>Odd</strong></td><td>Odd-numbered calendar days</td></tr>
+    </tbody>
+  </table>
+
+  <p>For example, if your license plate is "ABC 4567," the last digit is 7, which is odd. You would be eligible to purchase fuel on odd-numbered days of the month: the 1st, 3rd, 5th, 7th, and so on.</p>
+
+  <p>If your plate is "XYZ 1230," the last digit is 0, which is even. You would purchase on even-numbered days: the 2nd, 4th, 6th, 8th, etc.</p>
+
+  <h2>How Many Purchase Days Do You Get?</h2>
+
+  <p>In a typical 30-day month, the distribution of odd and even days is nearly equal:</p>
+
+  <table>
+    <thead>
+      <tr><th>Month Length</th><th>Odd Days</th><th>Even Days</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>28 days (Feb)</td><td>14</td><td>14</td></tr>
+      <tr><td>29 days (Feb leap)</td><td>15</td><td>14</td></tr>
+      <tr><td>30 days</td><td>15</td><td>15</td></tr>
+      <tr><td>31 days</td><td>16</td><td>15</td></tr>
+    </tbody>
+  </table>
+
+  <p>This means you can purchase fuel on approximately 15 days per month, or roughly every other day. Use our <a href="/#rationing-active">Rationing Schedule Planner</a> to generate a personalized calendar showing your exact eligible days for any month.</p>
+
+  <h2>Common Exceptions and Special Rules</h2>
+
+  <p>Historical implementations have included several standard exceptions. While specific rules vary by state and the particular rationing order, the following exceptions have been common:</p>
+
+  <h3>Emergency and Essential Vehicles</h3>
+  <ul>
+    <li><strong>Emergency vehicles</strong> (police, fire, ambulance) are always exempt</li>
+    <li><strong>Medical personnel</strong> with valid credentials may be exempt</li>
+    <li><strong>Commercial vehicles</strong> with commercial plates are typically exempt</li>
+    <li><strong>Government vehicles</strong> are usually exempt</li>
+    <li><strong>Public transit vehicles</strong> are exempt</li>
+  </ul>
+
+  <h3>Low-Tank Exception</h3>
+  <p>Some states have allowed drivers to purchase fuel on any day if their tank is below one-quarter full. This exception is intended to prevent drivers from being stranded. However, enforcement is difficult since gas station attendants cannot easily verify tank levels.</p>
+
+  <h3>The 31st Day Problem</h3>
+  <p>In months with 31 days, both the 31st and the 1st of the following month are odd days, giving odd-group drivers two consecutive purchase days. Some implementations have designated the 31st as an "open day" when anyone can purchase, though this is not universal.</p>
+
+  <h2>Enforcement and Penalties</h2>
+
+  <p>During the 1973 and 1979 crises, enforcement was primarily the responsibility of gas station operators, who were required to check license plates before allowing purchases. Penalties for violations varied by state:</p>
+
+  <table>
+    <thead>
+      <tr><th>Violation</th><th>Typical Penalty</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Purchasing on wrong day (driver)</td><td>$50-$500 fine</td></tr>
+      <tr><td>Selling on wrong day (station)</td><td>$500-$10,000 fine, potential license suspension</td></tr>
+      <tr><td>Hoarding fuel in containers</td><td>$100-$1,000 fine</td></tr>
+      <tr><td>Tampering with license plates</td><td>Criminal charges</td></tr>
+    </tbody>
+  </table>
+
+  <p>In practice, enforcement was inconsistent. Some stations strictly checked plates, while others were more lenient, particularly for regular customers or during off-peak hours. A modern implementation would likely use automated license plate readers for more consistent enforcement.</p>
+
+  <h2>Strategies for Managing Under Odd-Even Rules</h2>
+
+  <p>If odd-even rationing is implemented, several strategies can help you manage effectively:</p>
+
+  <ol>
+    <li><strong>Fill up on every eligible day if possible.</strong> Do not wait until your tank is low. Topping off on each eligible day maintains a buffer against unexpected needs.</li>
+    <li><strong>Plan your week around eligible days.</strong> Schedule fuel-intensive trips (long errands, appointments) for days when you can also refuel.</li>
+    <li><strong>Maintain a fuel log.</strong> Track your consumption to predict when you will need to refuel and plan accordingly.</li>
+    <li><strong>Identify multiple gas stations.</strong> Not all stations will have fuel on any given day. Know several options along your regular routes.</li>
+    <li><strong>Fill up early in the day.</strong> Stations are more likely to have fuel in the morning before daily demand depletes supply.</li>
+    <li><strong>Consider household coordination.</strong> If you have two vehicles with different odd/even classifications, you can effectively purchase fuel every day.</li>
+  </ol>
+
+  <CtaBox variant="fuel-card" class="my-8" />
+
+  <h2>Two-Vehicle Household Advantage</h2>
+
+  <p>Households with two vehicles have a significant advantage if one plate ends in an odd number and the other in an even number. This effectively allows daily fuel purchases. If both vehicles happen to be in the same group, some families during the 1979 crisis obtained new plates for one vehicle to ensure coverage on both odd and even days.</p>
+
+  <h2>Generate Your Personal Schedule</h2>
+
+  <p>Our <a href="/#rationing-active">Rationing Active Schedule Planner</a> generates a personalized calendar based on your license plate number, showing exactly which days you can purchase fuel. It also helps you prioritize trips and calculate whether your driving is sustainable under rationing conditions.</p>
+
+  <p>For broader context on fuel rationing, see our guides on <a href="/guides/what-is-fuel-rationing/">what fuel rationing is</a> and the <a href="/guides/history-of-gas-rationing/">history of gas rationing in America</a>.</p>
+</ContentLayout>

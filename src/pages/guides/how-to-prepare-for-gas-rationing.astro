@@ -1,0 +1,141 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import CtaBox from '../../components/CtaBox.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Prepare for Gas Rationing',
+    description: 'Step-by-step guide to preparing for potential fuel rationing, including vehicle maintenance, alternative transportation, and financial planning.',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Maximize Vehicle Fuel Efficiency', text: 'Ensure proper tire pressure, clean air filter, fresh oil, and remove excess weight to get the best MPG from your current vehicle.' },
+      { '@type': 'HowToStep', position: 2, name: 'Keep Your Tank Above Half Full', text: 'Maintain at least a half tank at all times during periods of supply uncertainty to ensure you have a buffer.' },
+      { '@type': 'HowToStep', position: 3, name: 'Identify Carpooling Partners', text: 'Connect with neighbors, coworkers, and fellow parents to establish carpool arrangements for regular routes.' },
+      { '@type': 'HowToStep', position: 4, name: 'Research Alternative Transportation', text: 'Map out public transit routes, bike-friendly paths, and walkable destinations near your home.' },
+      { '@type': 'HowToStep', position: 5, name: 'Create a Trip Priority List', text: 'Categorize your regular trips as essential, important, or deferrable to know what to cut first.' },
+      { '@type': 'HowToStep', position: 6, name: 'Negotiate Remote Work Options', text: 'Discuss work-from-home arrangements with your employer before rationing makes commuting difficult.' },
+      { '@type': 'HowToStep', position: 7, name: 'Build a Financial Buffer', text: 'Set aside funds for higher fuel costs. At $9/gallon, a typical driver could spend $200+ per week on gas.' },
+    ],
+  },
+];
+---
+
+<ContentLayout
+  title="How to Prepare for Gas Rationing: 7 Steps to Take Now | Fuel Rationing Guide"
+  description="Actionable preparation guide for potential fuel rationing. Learn how to maximize fuel efficiency, set up carpools, find alternatives, and build a financial buffer before rationing starts."
+  breadcrumbs={[{ label: 'Guides', href: '/guides/what-is-fuel-rationing/' }, { label: 'How to Prepare', href: '/guides/how-to-prepare-for-gas-rationing/' }]}
+  publishDate="2026-03-01"
+  schema={schema}
+>
+  <h1>How to Prepare for Gas Rationing: 7 Steps to Take Now</h1>
+
+  <p>Preparation is the single most important factor in how well you weather a fuel rationing scenario. The steps outlined below cost little or nothing to implement but can dramatically reduce the disruption to your daily life if rationing is ever imposed. The best time to prepare is before a crisis begins — once rationing is announced, gas stations will be overwhelmed within hours.</p>
+
+  <h2>Step 1: Maximize Your Vehicle's Fuel Efficiency</h2>
+
+  <p>When every gallon counts, squeezing maximum mileage from your vehicle becomes critical. Several maintenance items directly affect fuel economy:</p>
+
+  <ul>
+    <li><strong>Tire pressure:</strong> Underinflated tires increase rolling resistance. Each PSI below the recommended pressure reduces fuel economy by approximately 0.2%. Check pressure monthly and before long trips. The recommended pressure is printed on a sticker inside the driver's door jamb.</li>
+    <li><strong>Air filter:</strong> A clogged air filter can reduce fuel economy by up to 10% in older vehicles. Replacement is inexpensive ($15-30) and takes minutes.</li>
+    <li><strong>Motor oil:</strong> Use the manufacturer-recommended oil grade. Using 10W-30 in an engine designed for 5W-30 can reduce MPG by 1-2%.</li>
+    <li><strong>Remove excess weight:</strong> Every 100 pounds of unnecessary weight reduces fuel economy by about 1%. Clear out your trunk, remove roof racks when not in use, and avoid carrying unnecessary cargo.</li>
+    <li><strong>Driving habits:</strong> Aggressive acceleration and braking can reduce highway fuel economy by up to 33%. Maintain steady speeds, use cruise control on highways, and anticipate stops to coast rather than brake hard.</li>
+  </ul>
+
+  <p>These adjustments alone can improve your fuel economy by 10-20%, which translates directly into more days of driving on the same amount of fuel.</p>
+
+  <h2>Step 2: Keep Your Tank Above Half Full</h2>
+
+  <p>This is the simplest and most immediately impactful preparation step. If rationing is announced suddenly, those with full tanks have a significant buffer while those running on fumes face an immediate crisis.</p>
+
+  <blockquote>
+    <p>During the 2021 Colonial Pipeline shutdown, drivers who maintained half-full tanks had 5-7 days of normal driving before needing to refuel. Those who typically ran their tanks low were stranded within 1-2 days.</p>
+  </blockquote>
+
+  <p>Make it a habit to refuel when your tank drops to the halfway mark rather than waiting until the fuel light comes on. Use our <a href="/#pre-rationing">Fuel Runway Calculator</a> to see exactly how many days your current fuel level provides.</p>
+
+  <h2>Step 3: Identify Carpooling Partners</h2>
+
+  <p>Carpooling is the single most effective fuel-saving strategy during rationing. A 4-person carpool reduces each participant's fuel consumption by 75% and extends everyone's fuel runway by 4x.</p>
+
+  <p>Start identifying potential carpool partners now:</p>
+
+  <ul>
+    <li><strong>Coworkers:</strong> Check if anyone lives near you or along your commute route. Many companies maintain internal carpool matching boards.</li>
+    <li><strong>Neighbors:</strong> Identify neighbors who commute to the same area or whose children attend the same school.</li>
+    <li><strong>Community groups:</strong> Local Facebook groups, Nextdoor, and community bulletin boards can help match carpool partners.</li>
+    <li><strong>School parents:</strong> Coordinate with other parents for school drop-off and pickup rotations.</li>
+  </ul>
+
+  <p>Establish these relationships now so that when rationing begins, you can activate carpool arrangements immediately rather than scrambling to find partners. See our <a href="/guides/carpooling-guide/">carpooling guide</a> for detailed advice on organizing effective carpools.</p>
+
+  <CtaBox variant="fuel-card" class="my-8" />
+
+  <h2>Step 4: Research Alternative Transportation</h2>
+
+  <p>Before a crisis, take time to explore non-driving options for your regular destinations:</p>
+
+  <ul>
+    <li><strong>Public transit:</strong> Download your local transit agency's app, learn the routes that serve your workplace and frequent destinations, and take a test ride. Many people who have never used transit discover it is more practical than expected.</li>
+    <li><strong>Cycling and e-bikes:</strong> Map bike-friendly routes to your workplace, grocery store, and other frequent destinations. For trips under 10 miles, an e-bike is faster than driving in many urban areas when you factor in parking. E-bikes cost approximately $0.02 per mile to operate versus $0.28+ per mile for a gas vehicle at $8/gallon.</li>
+    <li><strong>Walking:</strong> Identify which of your regular destinations are within walking distance (typically under 1 mile). You may be surprised how many errands can be accomplished on foot.</li>
+    <li><strong>Ride-sharing:</strong> While services like Uber and Lyft would also be affected by fuel costs, they may still be more economical than driving your own vehicle for occasional trips.</li>
+  </ul>
+
+  <CtaBox variant="ebike" class="my-8" />
+
+  <h2>Step 5: Create a Trip Priority List</h2>
+
+  <p>Under rationing, you will not be able to maintain all your current driving habits. Creating a priority list now helps you make quick, rational decisions during a crisis rather than emotional ones.</p>
+
+  <p>Categorize every regular trip into three tiers:</p>
+
+  <table>
+    <thead>
+      <tr><th>Priority</th><th>Definition</th><th>Examples</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Essential</strong></td><td>Cannot be eliminated without serious consequences</td><td>Work commute, medical appointments, grocery shopping, school</td></tr>
+      <tr><td><strong>Important</strong></td><td>Valuable but can be reduced or consolidated</td><td>Weekend errands, visiting family, religious services</td></tr>
+      <tr><td><strong>Deferrable</strong></td><td>Can be postponed or eliminated entirely</td><td>Recreational driving, non-urgent shopping, gym visits</td></tr>
+    </tbody>
+  </table>
+
+  <p>Our <a href="/#rationing-active">Rationing Schedule Planner</a> includes a trip prioritization tool that calculates the fuel impact of each category and shows whether your essential driving is sustainable under rationing.</p>
+
+  <h2>Step 6: Negotiate Remote Work Options</h2>
+
+  <p>If your job can be performed remotely even part of the time, discuss this with your employer now. During a fuel crisis, many employers will be more receptive to remote work arrangements, but having the conversation proactively puts you ahead.</p>
+
+  <p>Key points to raise with your employer:</p>
+
+  <ul>
+    <li>Remote work eliminates commute fuel entirely for those days</li>
+    <li>Employees who cannot get to work due to fuel shortages are unproductive anyway</li>
+    <li>A hybrid schedule (2-3 remote days) reduces fuel consumption by 40-60%</li>
+    <li>Many companies discovered during the COVID-19 pandemic that remote work is effective</li>
+  </ul>
+
+  <p>Even 2 days of remote work per week can reduce your weekly fuel consumption by 40%, which could be the difference between sustainability and crisis under rationing conditions.</p>
+
+  <h2>Step 7: Build a Financial Buffer</h2>
+
+  <p>Fuel rationing is typically accompanied by significant price increases. At crisis pricing of $7-9 per gallon, a driver who uses 10 gallons per week would face weekly fuel costs of $70-90, compared to approximately $35 at current prices. Over a month, that is an additional $140-220 in fuel costs alone.</p>
+
+  <p>Steps to prepare financially:</p>
+
+  <ul>
+    <li>Calculate your current weekly fuel spending using our <a href="/#pre-rationing">calculator</a></li>
+    <li>Set aside an emergency fuel fund equal to 2-3 months of projected crisis-level fuel costs</li>
+    <li>Sign up for fuel cashback apps like Upside to maximize savings on every purchase</li>
+    <li>Review your auto insurance — if you drive significantly less, you may qualify for lower rates</li>
+  </ul>
+
+  <CtaBox variant="insurance" class="my-8" />
+
+  <h2>Start Preparing Today</h2>
+
+  <p>None of these steps require a crisis to be imminent. Maintaining good vehicle maintenance, keeping your tank full, and having carpool contacts are simply good practices that happen to also prepare you for rationing. Use our <a href="/">Fuel Rationing Survival Planner</a> to model your specific situation and identify your biggest vulnerabilities.</p>
+</ContentLayout>

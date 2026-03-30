@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fuel-50: #fffbeb;
+  --color-fuel-100: #fef3c7;
+  --color-fuel-200: #fde68a;
+  --color-fuel-300: #fcd34d;
+  --color-fuel-400: #fbbf24;
+  --color-fuel-500: #f59e0b;
+  --color-fuel-600: #d97706;
+  --color-fuel-700: #b45309;
+  --color-fuel-800: #92400e;
+  --color-fuel-900: #78350f;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+
+  --color-green-50: #f0fdf4;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+
+  --color-red-50: #fef2f2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+
+  --color-blue-50: #eff6ff;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 font-sans leading-relaxed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-bold text-slate-900 leading-tight;
+  }
+  a {
+    @apply text-fuel-600 hover:text-fuel-700 transition-colors;
+  }
+}

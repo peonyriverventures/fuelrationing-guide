@@ -1,0 +1,145 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import CtaBox from '../../components/CtaBox.astro';
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Organize Carpooling During Fuel Rationing',
+  description: 'Step-by-step guide to setting up effective carpools during a fuel crisis, including partner matching, scheduling, and cost splitting.',
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Identify Potential Partners', text: 'Find coworkers, neighbors, and fellow parents who share similar routes and schedules.' },
+    { '@type': 'HowToStep', position: 2, name: 'Establish a Rotation Schedule', text: 'Create a fair driving rotation that accounts for vehicle size, fuel efficiency, and distance.' },
+    { '@type': 'HowToStep', position: 3, name: 'Agree on Cost Splitting', text: 'Decide how to split fuel costs fairly based on distance and vehicle used.' },
+    { '@type': 'HowToStep', position: 4, name: 'Set Ground Rules', text: 'Establish expectations for punctuality, pickup locations, communication, and cancellation policies.' },
+  ],
+}];
+---
+
+<ContentLayout
+  title="Carpooling Guide During Fuel Rationing: How to Organize, Save & Survive"
+  description="Complete guide to organizing effective carpools during fuel rationing. Learn how to find partners, split costs, create schedules, and maximize fuel savings for your community."
+  breadcrumbs={[{ label: 'Guides', href: '/guides/what-is-fuel-rationing/' }, { label: 'Carpooling Guide', href: '/guides/carpooling-guide/' }]}
+  publishDate="2026-03-01"
+  schema={schema}
+>
+  <h1>Carpooling Guide During Fuel Rationing</h1>
+
+  <p>Carpooling is the single most effective strategy for stretching limited fuel during rationing. A well-organized carpool can reduce each participant's fuel consumption by 50-75%, extend fuel runways by 2-4x, and significantly reduce the financial burden of crisis-level gas prices. During the 1973 oil crisis, carpooling participation surged from approximately 15% to over 30% of commuters in affected areas. This guide covers everything you need to organize effective carpools in your community.</p>
+
+  <h2>The Math: Why Carpooling Is So Powerful</h2>
+
+  <p>The fuel savings from carpooling scale directly with the number of participants:</p>
+
+  <table>
+    <thead>
+      <tr><th>Carpool Size</th><th>Per-Person Fuel Reduction</th><th>Weekly Savings at $8/gal (30-mi RT commute, 25 MPG)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Solo driving</td><td>0%</td><td>$0 (baseline: $48/week)</td></tr>
+      <tr><td>2-person carpool</td><td>50%</td><td>$24/week saved</td></tr>
+      <tr><td>3-person carpool</td><td>67%</td><td>$32/week saved</td></tr>
+      <tr><td>4-person carpool</td><td>75%</td><td>$36/week saved</td></tr>
+    </tbody>
+  </table>
+
+  <p>At $8/gallon with a 30-mile round-trip commute, a 4-person carpool saves each participant approximately $36 per week, or $156 per month. Over a 6-month rationing period, that is nearly $1,000 in savings per person — while also reducing the number of fill-ups each person needs by 75%.</p>
+
+  <p>Use our <a href="/#savings-calculator">Savings Calculator</a> to model the exact savings for your specific commute and carpool size.</p>
+
+  <h2>Step 1: Finding Carpool Partners</h2>
+
+  <p>The most effective carpools are formed with people who share similar routes and schedules. Start with these sources:</p>
+
+  <h3>Workplace</h3>
+  <ul>
+    <li>Ask your HR department if they maintain a carpool matching board or can create one</li>
+    <li>Post on internal communication channels (Slack, Teams, email lists)</li>
+    <li>Check if your employer offers carpool incentives such as preferred parking</li>
+    <li>Look for coworkers who live within 5 miles of your home or along your route</li>
+  </ul>
+
+  <h3>Neighborhood</h3>
+  <ul>
+    <li>Post on Nextdoor or local Facebook groups</li>
+    <li>Talk to neighbors directly — many people are willing but hesitant to initiate</li>
+    <li>Check community bulletin boards at libraries, community centers, and grocery stores</li>
+    <li>Organize a neighborhood meeting specifically to match carpool partners</li>
+  </ul>
+
+  <h3>School</h3>
+  <ul>
+    <li>Connect with other parents through the school's PTA or parent communication channels</li>
+    <li>Organize school-wide carpool matching based on neighborhoods</li>
+    <li>Coordinate with the school administration for organized drop-off rotations</li>
+  </ul>
+
+  <h2>Step 2: Creating a Fair Rotation Schedule</h2>
+
+  <p>A sustainable carpool requires a fair rotation that distributes the driving burden equitably. Several approaches work:</p>
+
+  <h3>Simple Rotation</h3>
+  <p>Each participant drives one day per week. In a 4-person carpool with a 5-day work week, one person drives Monday, another Tuesday, and so on. The fifth day rotates weekly. This is the simplest system and works well when all participants have similar vehicles and routes.</p>
+
+  <h3>Distance-Adjusted Rotation</h3>
+  <p>If participants live at varying distances from the destination, adjust the rotation so that those with shorter routes drive more frequently. For example, if Person A lives 5 miles from work and Person B lives 15 miles, Person A might drive 3 days per week while Person B drives 2 days.</p>
+
+  <h3>Fuel-Efficiency Adjusted</h3>
+  <p>If one participant has a significantly more fuel-efficient vehicle, it may make sense for them to drive more often, with other participants contributing to fuel costs. A 55 MPG hybrid costs roughly half as much per mile as a 25 MPG SUV.</p>
+
+  <CtaBox variant="fuel-card" class="my-8" />
+
+  <h2>Step 3: Splitting Costs Fairly</h2>
+
+  <p>There are several approaches to cost splitting:</p>
+
+  <h3>Equal Split</h3>
+  <p>The simplest method: the driver pays for gas, and passengers split the cost equally. For a 30-mile round trip at 25 MPG and $8/gallon, the daily fuel cost is $9.60. Split four ways, each person pays $2.40 per day.</p>
+
+  <h3>Per-Mile Reimbursement</h3>
+  <p>The IRS standard mileage rate (currently $0.70/mile for 2026) provides a fair per-mile reimbursement that covers fuel, wear, and depreciation. Passengers can split this cost. For a 30-mile round trip, total reimbursement would be $21, or $5.25 per person in a 4-person carpool.</p>
+
+  <h3>Rotation-Based (No Cash)</h3>
+  <p>If all participants drive roughly equal distances on their driving days, no money needs to change hands. Each person absorbs the fuel cost on their driving day, and it evens out over time. This is the simplest approach for equal-distance carpools.</p>
+
+  <h2>Step 4: Setting Ground Rules</h2>
+
+  <p>Clear expectations prevent friction and keep carpools running smoothly. Discuss and agree on these points before starting:</p>
+
+  <ul>
+    <li><strong>Punctuality:</strong> Agree on a maximum wait time (typically 5 minutes). If someone is not ready, the carpool leaves without them.</li>
+    <li><strong>Pickup/dropoff locations:</strong> Designate specific meeting points. A central location (parking lot, intersection) is often easier than individual home pickups.</li>
+    <li><strong>Communication:</strong> Create a group text or messaging group for real-time coordination. Notify the group by a set time (e.g., 7 PM the night before) if you will not be participating the next day.</li>
+    <li><strong>Cancellation policy:</strong> Decide how last-minute cancellations are handled. If the designated driver cancels, who is the backup?</li>
+    <li><strong>Vehicle cleanliness:</strong> Agree on basic standards for vehicle cleanliness and maintenance.</li>
+    <li><strong>Music/conversation:</strong> Discuss preferences to avoid daily friction over radio stations or conversation levels.</li>
+    <li><strong>Smoking/eating:</strong> Establish clear rules about smoking and eating in the vehicle.</li>
+  </ul>
+
+  <h2>Odd-Even Rationing and Carpooling</h2>
+
+  <p>Under <a href="/guides/how-odd-even-rationing-works/">odd-even rationing</a>, carpooling provides an additional strategic advantage. If your carpool includes vehicles from both the odd and even groups, you can ensure that the designated driver always has an eligible purchase day, maximizing your group's ability to acquire fuel.</p>
+
+  <p>For example, in a 4-person carpool where two members have odd plates and two have even plates, you can schedule odd-plate drivers on odd days and even-plate drivers on even days, ensuring the driver can always refuel if needed.</p>
+
+  <h2>Carpooling for Non-Commute Trips</h2>
+
+  <p>Carpooling is not limited to work commutes. During rationing, consider coordinating with neighbors for:</p>
+
+  <ul>
+    <li><strong>Grocery runs:</strong> One person drives to the store and picks up items for multiple households</li>
+    <li><strong>School activities:</strong> Rotate driving for after-school activities and sports</li>
+    <li><strong>Medical appointments:</strong> Share rides to medical facilities, especially for routine visits</li>
+    <li><strong>Religious services:</strong> Coordinate rides to houses of worship</li>
+  </ul>
+
+  <CtaBox variant="ebike" class="my-8" />
+
+  <h2>Tools and Resources</h2>
+
+  <ul>
+    <li><a href="/#savings-calculator">Our Savings Calculator</a> — model exact savings for your carpool scenario</li>
+    <li><a href="/#rationing-active">Rationing Schedule Planner</a> — coordinate purchase days across carpool members</li>
+    <li><a href="/guides/how-to-prepare-for-gas-rationing/">Preparation Guide</a> — comprehensive steps to prepare for rationing</li>
+  </ul>
+</ContentLayout>
